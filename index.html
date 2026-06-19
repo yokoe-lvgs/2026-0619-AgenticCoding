@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ハノイの塔 - 楽しいパズルゲーム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏰 ハノイの塔 🏰</h1>
+            <p class="subtitle">すべての輪を右の杭に移そう！</p>
+        </header>
+
+        <div class="info-section">
+            <h2>📖 ルール</h2>
+            <ul>
+                <li>大きい輪の上に小さい輪を置くことはできません</li>
+                <li>一度に1つの輪だけ移動できます</li>
+                <li>すべての輪を左の杭から右の杭に移しましょう</li>
+            </ul>
+        </div>
+
+        <div class="controls">
+            <label for="difficulty">難易度を選ぶ：</label>
+            <select id="difficulty" onchange="changeDifficulty()">
+                <option value="3">かんたん（輪3個）</option>
+                <option value="4">ふつう（輪4個）</option>
+                <option value="5">むずかしい（輪5個）</option>
+            </select>
+            <button onclick="resetGame()" class="btn-reset">🔄 リセット</button>
+            <button onclick="showHint()" class="btn-hint">💡 ヒント</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span>移動回数：</span>
+                <span id="moves" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span>目標の回数：</span>
+                <span id="targetMoves" class="stat-value">7</span>
+            </div>
+        </div>
+
+        <div class="game-board">
+            <div class="pole" id="pole1" ondrop="drop(event, 'pole1')" ondragover="allowDrop(event)">
+                <div class="pole-label">左</div>
+                <div class="discs" id="discs-pole1"></div>
+            </div>
+            <div class="pole" id="pole2" ondrop="drop(event, 'pole2')" ondragover="allowDrop(event)">
+                <div class="pole-label">中</div>
+                <div class="discs" id="discs-pole2"></div>
+            </div>
+            <div class="pole" id="pole3" ondrop="drop(event, 'pole3')" ondragover="allowDrop(event)">
+                <div class="pole-label">右</div>
+                <div class="discs" id="discs-pole3"></div>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="hint-box" id="hintBox" style="display: none;">
+            <p id="hintText"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
